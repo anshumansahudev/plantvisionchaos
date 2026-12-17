@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PlantVision AI — Leaf Analysis</title>
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#top"><span>Plant<span>Vision</span></span></a>
+        <div class="header-actions">
+          <div class="language-picker" role="group" aria-label="Choose language">
+            <button class="language-option active" type="button" data-language="en" aria-pressed="true">English</button>
+            <button class="language-option" type="button" data-language="hi" aria-pressed="false">हिंदी</button>
+            <button class="language-option" type="button" data-language="or" aria-pressed="false">ଓଡ଼ିଆ</button>
+            <button class="language-option" type="button" data-language="bn" aria-pressed="false">বাংলা</button>
+          </div>
+        </div>
+      </aside>
+
+      <div id="menu-backdrop" class="menu-backdrop hidden"></div>
+      <aside id="mobile-menu" class="menu-panel hidden" aria-hidden="true" aria-label="Site menu">
+        <div class="menu-panel-header"><strong>PlantVision AI</strong><button id="close-menu" type="button" aria-label="Close menu">×</button></div>
+        <button id="about-button" class="about-button" type="button" aria-expanded="false">About <span>+</span></button>
+        <div id="about-content" class="about-content hidden">
+          <p data-i18n="aboutIntro">PlantVision combines deep learning, computer vision, and explainable AI to help identify possible leaf diseases.</p>
+          <div class="about-block">
+            <h2 data-i18n="aiModel">AI model</h2>
+            <dl>
+              <div><dt>Architecture</dt><dd>MobileNetV2</dd></div>
+              <div><dt>Input</dt><dd>Leaf image</dd></div>
+              <div><dt>Image size</dt><dd>224 × 224</dd></div>
+              <div><dt>Classes</dt><dd>27 conditions</dd></div>
+              <div><dt>Explainability</dt><dd>Grad-CAM</dd></div>
+            </dl>
+          </div>
+          <div class="about-block">
+            <h2 data-i18n="supportedPlants">Supported plants</h2>
+            <ul class="plants"><li data-i18n="plantApple">Apple</li><li data-i18n="plantCorn">Corn (maize)</li><li data-i18n="plantGrape">Grape</li><li data-i18n="plantBellPepper">Bell pepper</li><li data-i18n="plantPotato">Potato</li><li data-i18n="plantTomato">Tomato</li></ul>
+          </div>
+          <div class="about-block">
+            <h2 data-i18n="analysis">Analysis</h2>
+            <div class="capability"><b data-i18n="deepLearning">Deep learning</b><span data-i18n="diseaseClassification">Disease classification</span></div>
+            <div class="capability"><b data-i18n="computerVision">Computer vision</b><span data-i18n="abnormalityEstimation">Visual abnormality estimation</span></div>
+            <div class="capability"><b data-i18n="explainableAi">Explainable AI</b><span data-i18n="attentionMapping">Grad-CAM attention mapping</span></div>
+          </div>
+          <p class="disclaimer" data-i18n="disclaimer">PlantVision is an AI-based analysis tool and does not replace professional agricultural diagnosis.</p>
+        </div>
+      </aside>
+
+      <main id="top">
+        <header class="hero">
+          <span class="eyebrow">AI · COMPUTER VISION · EXPLAINABLE AI</span>
+          <h1 data-i18n="heroTitle">See what your plants are trying to tell you.</h1>
+          <p data-i18n="heroSubtitle">Intelligent plant disease detection and visual leaf analysis, powered by deep learning.</p>
+        </header>
+        <section class="workspace">
+          <div class="panel upload-panel">
+            <div class="panel-heading"><span class="panel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.2 3.5C12.6 3.8 8.1 6.1 5.9 9.8c-1.9 3.3-1.1 7.7 1.8 9.7.5.4 1.2.1 1.3-.5.5-3.1 2.6-6.3 7-8.7-3.3 2.7-5.1 5.7-5.6 8.9-.1.7.4 1.3 1.1 1.3 4.2.2 7.4-1.6 8.6-5 1.3-3.8.2-8.2.2-10.9 0-.5-.5-1-1.1-1.1Z"/></svg></span><div><h2 data-i18n="analyzeLeaf">Analyze a leaf</h2><p data-i18n="uploadPrompt">Upload a clear image of a supported plant leaf to begin.</p></div></div>
+            <label class="upload-zone" id="upload-zone" for="file-input">
+              <input id="file-input" type="file" accept="image/jpeg,image/png">
+              <span class="upload-icon">↑</span><strong data-i18n="dropImage">Drag and drop a leaf image here</strong><small>JPG, JPEG or PNG · max. 10 MB</small><span class="browse" data-i18n="browseFiles">Browse files</span>
+            </label>
+            <div id="selected-file" class="selected-file hidden"><img id="preview" alt="Selected leaf"><div><strong id="file-name"></strong><span id="file-size"></span></div><button id="remove-file" type="button" aria-label="Remove selected file">×</button></div>
+            <button id="analyze-button" class="primary-action" type="button" disabled><span data-i18n="analyzeLeaf">Analyze leaf</span> <span>→</span></button>
+            <p class="upload-note" id="upload-note">Choose a clear, well-lit photo of one leaf.</p>
+          </div>
+          <aside id="diagnosis-panel" class="panel diagnosis-panel hidden" aria-live="polite"></aside>
+        </section>
+        <p id="error-message" class="error hidden" role="alert"></p>
+        <section id="results" class="hidden" aria-live="polite"></section>
+        <section class="status-grid">
+          <article><span>◉</span><h3 data-i18n="plantHealth">Built for plant health</h3><p data-i18n="plantHealthText">Designed to make early symptoms easier to identify.</p></article>
+          <article><span>⌘</span><h3 data-i18n="explainableResults">Explainable results</h3><p data-i18n="explainableResultsText">Understand which visual features informed each prediction.</p></article>
+          <article><span>↗</span><h3 data-i18n="fastAnalysis">Fast leaf analysis</h3><p data-i18n="fastAnalysisText">Move from image to actionable context in moments.</p></article>
+        </section>
+        <footer><div><strong>PlantVision AI</strong><p>Deep learning · Computer vision · Explainable AI</p></div><small>Built for intelligent plant health analysis.</small></footer>
+      </main>
+    </div>
+    <script src="/static/script.js"></script>
+  </body>
+</html>
